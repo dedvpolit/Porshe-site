@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porsche — Искусство инженерии</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/models.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo">
+        <i class="fa-solid fa-shield-halved"></i> PORSCHE
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Главная</a></li>
+        <li><a href="#section-about" class="nav-link">О Porsche</a></li>
+        <li><a href="#section-models" class="nav-link">Модели</a></li>
+        <li><a href="#section-comfort" class="nav-link">Комфорт</a></li>
+        <li><a href="#section-contact" class="nav-link">Контакты</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Открыть меню" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-slider" id="home">
+    <div class="slide-item slide-1 active">
+      <div class="slide-content">
+        <h1 class="slide-title">Porsche 911<br>Turbo S</h1>
+        <p class="slide-subtitle">Вплотную к идеалу. Непревзойденная динамика, захватывающая мощность и абсолютный комфорт на каждый день.</p>
+        <div class="btn-group">
+          <a href="#section-models" class="btn btn-primary">Исследовать</a>
+          <a href="#section-contact" class="btn btn-outline">Тест-драйв</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-item slide-2">
+      <div class="slide-content">
+        <h1 class="slide-title">Porsche 911<br>GT3 RS</h1>
+        <p class="slide-subtitle">Рожден для гоночного трека. Абсолютные аэродинамические технологии для ультимативных эмоций.</p>
+        <div class="btn-group">
+          <a href="#section-models" class="btn btn-primary">Модели GT</a>
+          <a href="#section-contact" class="btn btn-outline">Тест-драйв</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-item slide-3">
+      <div class="slide-content">
+        <h1 class="slide-title">Porsche<br>Taycan Turbo S</h1>
+        <p class="slide-subtitle">Чистая электрическая энергия. Инновации будущего с душой классического спортивного авто.</p>
+        <div class="btn-group">
+          <a href="#section-models" class="btn btn-primary">Узнать больше</a>
+          <a href="#section-contact" class="btn btn-outline">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="slider-arrow prev" id="slider-prev" aria-label="Предыдущий слайд"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" class="slider-arrow next" id="slider-next" aria-label="Следующий слайд"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <div class="slider-dots" id="slider-dots">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+    </div>
+  </section>
+
+  <section class="section fade-up" id="section-about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="images/about-911-1990.jpg" alt="Porsche 911 1990">
+        </div>
+        <div class="about-content">
+          <span class="section-subtitle">Философия совершенства</span>
+          <h3>Наследие Инженерии и Драйва</h3>
+          <p>Наши инженеры постоянно стремятся к созданию самого совершенного спортивного автомобиля. Сочетание высокой мощности, безупречной управляемости и повседневной практичности — главные ориентиры бренда Porsche.</p>
+          <p>Серия 911 воплощает этот подход в течение десятилетий, оставаясь иконой автомобильного дизайна и непревзойденной мощи.</p>
+
+          <div class="stats-container">
+            <div class="stat-item">
+              <h4>650 Л.С.</h4>
+              <p>Макс. мощность</p>
+            </div>
+            <div class="stat-item">
+              <h4>2.7 сек</h4>
+              <p>0-100 км/ч</p>
+            </div>
+            <div class="stat-item">
+              <h4>330 км/ч</h4>
+              <p>Макс. скорость</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-dark-card fade-up" id="section-models">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Модельный ряд</span>
+        <h2 class="section-title">Легендарные спорткары</h2>
+      </div>
+
+      <div class="models-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="model-search" placeholder="Поиск модели" aria-label="Поиск модели">
+        </div>
+        <div class="filter-buttons" id="filter-buttons">
+          <button type="button" class="filter-btn active" data-category="all">Все</button>
+          <button type="button" class="filter-btn" data-category="911">911</button>
+          <button type="button" class="filter-btn" data-category="GT">GT</button>
+          <button type="button" class="filter-btn" data-category="electric">Электро</button>
+        </div>
+      </div>
+
+      <div class="models-grid" id="models-grid"></div>
+      <p class="no-results" id="no-results">Ничего не найдено. Измените запрос или выберите другую категорию.</p>
+    </div>
+  </section>
+
+  <section class="section fade-up" id="section-comfort">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Интерьер и Детали</span>
+        <h2 class="section-title">Бескомпромиссный Комфорт</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" data-src="images/interior-1.jpg">
+          <img src="images/interior-1-thumb.jpg" alt="Салон Porsche 911">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="images/interior-2.jpg">
+          <img src="images/interior-2-thumb.jpg" alt="Салон Porsche Taycan">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="images/interior-3.jpg">
+          <img src="images/interior-3-thumb.jpg" alt="Салон Porsche 911 в бежевой коже">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item" data-src="images/interior-4.jpg">
+          <img src="images/interior-4-thumb.jpg" alt="Кожаный салон Porsche 911">
+          <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="Просмотр изображения">
+  </div>
+
+  <section class="section bg-dark-card fade-up" id="section-contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Свяжитесь с нами</span>
+        <h2 class="section-title">Записаться на Тест-Драйв</h2>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-form-container">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-success" id="form-success" role="status"></div>
+
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" placeholder="Александр" autocomplete="name">
+              <span class="field-error" id="name-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email адрес</label>
+              <input type="email" id="email" name="email" placeholder="porsche@example.com" autocomplete="email">
+              <span class="field-error" id="email-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="modelSelect">Выберите модель</label>
+              <select id="modelSelect" name="model"></select>
+            </div>
+            <div class="form-group">
+              <label for="visitDate">Дата визита</label>
+              <input type="date" id="visitDate" name="date">
+              <span class="field-error" id="visitDate-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="message">Сообщение или пожелания</label>
+              <textarea id="message" name="message" rows="4" placeholder="Укажите удобное время для визита..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+          </form>
+        </div>
+
+        <div class="map-container">
+          <iframe src="https://maps.google.com/maps?q=Almaty,Ryskulbekova&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Карта" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#home" class="brand-logo footer-logo">PORSCHE</a>
+          <p class="footer-text">Официальный информационный сервис и виртуальный автосалон Porsche.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#section-about">О нас</a></li>
+            <li><a href="#section-models">Модельный ряд</a></li>
+            <li><a href="#section-comfort">Интерьер</a></li>
+            <li><a href="#section-contact">Контакты</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-envelope footer-icon"></i> info@porsche-center.kz</li>
+            <li><i class="fa-solid fa-phone footer-icon"></i> +7 (707) 772-72-18</li>
+            <li><i class="fa-solid fa-location-dot footer-icon"></i> ул. Рыскулбекова, Алматы</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Мы в соцсетях</h4>
+          <div class="social-links">
+            <a href="https://www.facebook.com/porsche" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/porsche" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/porsche" class="social-icon" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://x.com/porsche" class="social-icon" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Porsche. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message"></span>
+  </div>
+
+</body>
+</html>
