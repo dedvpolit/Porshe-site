@@ -17,13 +17,6 @@ images/        — фото моделей (имена файлов указан
 
 ## Midterm 2 features
 
-| Участник | Функция 1 | Функция 2 |
-|----------|-----------|-----------|
-| Aruzhan Almas | R1 · Burger menu (`common.js`) | R2 · Dark / light theme, localStorage (`common.js`) |
-| Nurkhan Eleusyz | R3 · Cards from data with search and filter (`data.js`, `models.js`) | R4 · Form validation (`form.js`) |
-
-Все функции находятся на странице `index.html`.
-
 | Функция | Где на странице | Как работает |
 |---------|-----------------|--------------|
 | R1 · Burger menu | шапка, на телефоне | кнопка открывает и закрывает меню, клик по ссылке закрывает его |
