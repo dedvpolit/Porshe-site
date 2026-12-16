@@ -1,8 +1,6 @@
-// common.js — подключается на каждой странице.
-// R1: бургер-меню, R2: тёмная/светлая тема с сохранением, общие помощники (шапка, уведомление).
+// Общий код для обеих страниц: меню, тема, шапка, уведомление.
 
-// ---------- R1 · Бургер-меню ----------
-// Кнопка открывает и закрывает меню на телефоне; клик по ссылке в меню закрывает его.
+// Бургер-меню на телефоне. Клик по ссылке закрывает меню.
 const mobileToggle = document.getElementById("mobile-toggle");
 const navLinks = document.getElementById("nav-links");
 
@@ -25,9 +23,7 @@ if (mobileToggle && navLinks) {
   });
 }
 
-// ---------- R2 · Тёмная / светлая тема ----------
-// Кнопка переключает класс "light" на <body>. Выбор хранится в localStorage
-// (строка "light" или "dark") и применяется при каждой загрузке страницы.
+// Тема: класс "light" на <body>, выбор хранится в localStorage.
 const THEME_KEY = "porsche-theme";
 const themeToggle = document.getElementById("theme-toggle");
 
@@ -43,7 +39,7 @@ function saveTheme(theme) {
   try {
     localStorage.setItem(THEME_KEY, theme);
   } catch (error) {
-    // localStorage недоступен — тема просто не сохранится
+    // если localStorage недоступен, тема просто не сохранится
   }
 }
 
@@ -72,7 +68,7 @@ if (themeToggle) {
   });
 }
 
-// ---------- Шапка: фон после прокрутки ----------
+// Фон у шапки после прокрутки
 const siteHeader = document.getElementById("header");
 
 if (siteHeader) {
@@ -81,7 +77,7 @@ if (siteHeader) {
   });
 }
 
-// ---------- Уведомление (используется в models.js и form.js) ----------
+// Всплывающее уведомление внизу экрана
 const toastBox = document.getElementById("toast");
 const toastMessage = document.getElementById("toast-message");
 let toastTimer;

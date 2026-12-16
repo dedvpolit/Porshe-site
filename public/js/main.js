@@ -1,7 +1,6 @@
-// main.js — слайдер, галерея с окном просмотра, анимации появления, активный пункт меню.
+// Слайдер, просмотр фото, появление секций, активный пункт меню.
 
-// ---------- Слайдер на главной ----------
-// Кнопки, точки и стрелки клавиатуры переключают слайды; в конце список идёт по кругу.
+// Слайдер: кнопки, точки и стрелки клавиатуры. После последнего слайда идёт первый.
 const slides = document.querySelectorAll(".slide-item");
 const dots = document.querySelectorAll(".dot");
 const prevButton = document.getElementById("slider-prev");
@@ -36,7 +35,7 @@ dots.forEach((dot) => {
   dot.addEventListener("click", () => changeSlide(Number(dot.dataset.index)));
 });
 
-// Свайп пальцем по слайдеру на телефоне и планшете: влево — следующий слайд, вправо — предыдущий.
+// Свайп на телефоне: влево следующий слайд, вправо предыдущий.
 const heroSlider = document.getElementById("home");
 let touchStartX = 0;
 let touchStartY = 0;
@@ -49,7 +48,7 @@ heroSlider.addEventListener("touchstart", (event) => {
 heroSlider.addEventListener("touchend", (event) => {
   const deltaX = event.changedTouches[0].clientX - touchStartX;
   const deltaY = event.changedTouches[0].clientY - touchStartY;
-  // Горизонтальный жест должен быть заметным и преобладать над вертикальным (иначе это прокрутка страницы).
+  // Вертикальное движение считаем прокруткой страницы, а не свайпом.
   if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
     changeSlide(deltaX < 0 ? currentSlide + 1 : currentSlide - 1);
   }
@@ -71,8 +70,7 @@ document.addEventListener("keydown", (event) => {
 
 startAutoplay();
 
-// ---------- Окно просмотра фото ----------
-// Закрывается кнопкой ×, кликом вне фото и клавишей Esc.
+// Просмотр фото. Закрывается кнопкой, кликом мимо фото и клавишей Esc.
 const lightboxImage = document.getElementById("lightbox-img");
 const lightboxClose = document.getElementById("lightbox-close");
 
@@ -103,7 +101,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// ---------- Плавное появление секций ----------
+// Появление секций при прокрутке
 const fadeObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -117,7 +115,7 @@ const fadeObserver = new IntersectionObserver(
 
 document.querySelectorAll(".fade-up").forEach((element) => fadeObserver.observe(element));
 
-// ---------- Подсветка активного пункта меню ----------
+// Подсветка пункта меню текущей секции
 const pageSections = document.querySelectorAll("section[id]");
 
 window.addEventListener("scroll", () => {

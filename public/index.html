@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="css/styles.css">
 
   <script src="js/common.js" defer></script>
-  <script src="js/data.js" defer></script>
   <script src="js/models.js" defer></script>
   <script src="js/form.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -30,6 +29,7 @@
         <li><a href="#section-about" class="nav-link">О Porsche</a></li>
         <li><a href="#section-models" class="nav-link">Модели</a></li>
         <li><a href="#section-comfort" class="nav-link">Комфорт</a></li>
+        <li><a href="#section-design" class="nav-link">Дизайн</a></li>
         <li><a href="#section-contact" class="nav-link">Контакты</a></li>
       </ul>
 
@@ -43,6 +43,8 @@
       </div>
     </div>
   </header>
+
+  <main>
 
   <section class="hero-slider" id="home">
     <div class="slide-item slide-1 active">
@@ -58,7 +60,7 @@
 
     <div class="slide-item slide-2">
       <div class="slide-content">
-        <h1 class="slide-title">Porsche 911<br>GT3 RS</h1>
+        <h2 class="slide-title">Porsche 911<br>GT3 RS</h2>
         <p class="slide-subtitle">Рожден для гоночного трека. Абсолютные аэродинамические технологии для ультимативных эмоций.</p>
         <div class="btn-group">
           <a href="#section-models" class="btn btn-primary">Модели GT</a>
@@ -69,7 +71,7 @@
 
     <div class="slide-item slide-3">
       <div class="slide-content">
-        <h1 class="slide-title">Porsche<br>Taycan Turbo S</h1>
+        <h2 class="slide-title">Porsche<br>Taycan Turbo S</h2>
         <p class="slide-subtitle">Чистая электрическая энергия. Инновации будущего с душой классического спортивного авто.</p>
         <div class="btn-group">
           <a href="#section-models" class="btn btn-primary">Узнать больше</a>
@@ -82,9 +84,9 @@
     <button type="button" class="slider-arrow next" id="slider-next" aria-label="Следующий слайд"><i class="fa-solid fa-chevron-right"></i></button>
 
     <div class="slider-dots" id="slider-dots">
-      <div class="dot active" data-index="0"></div>
-      <div class="dot" data-index="1"></div>
-      <div class="dot" data-index="2"></div>
+      <button type="button" class="dot active" data-index="0" aria-label="Слайд 1"></button>
+      <button type="button" class="dot" data-index="1" aria-label="Слайд 2"></button>
+      <button type="button" class="dot" data-index="2" aria-label="Слайд 3"></button>
     </div>
   </section>
 
@@ -96,25 +98,59 @@
         </div>
         <div class="about-content">
           <span class="section-subtitle">Философия совершенства</span>
-          <h3>Наследие Инженерии и Драйва</h3>
+          <h2 class="about-title">Наследие Инженерии и Драйва</h2>
           <p>Наши инженеры постоянно стремятся к созданию самого совершенного спортивного автомобиля. Сочетание высокой мощности, безупречной управляемости и повседневной практичности — главные ориентиры бренда Porsche.</p>
           <p>Серия 911 воплощает этот подход в течение десятилетий, оставаясь иконой автомобильного дизайна и непревзойденной мощи.</p>
 
           <div class="stats-container">
             <div class="stat-item">
-              <h4>650 Л.С.</h4>
+              <strong class="stat-value">650 Л.С.</strong>
               <p>Макс. мощность</p>
             </div>
             <div class="stat-item">
-              <h4>2.7 сек</h4>
+              <strong class="stat-value">2.7 сек</strong>
               <p>0-100 км/ч</p>
             </div>
             <div class="stat-item">
-              <h4>330 км/ч</h4>
+              <strong class="stat-value">330 км/ч</strong>
               <p>Макс. скорость</p>
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="history">
+        <h3 class="history-title">История марки</h3>
+        <ol class="timeline">
+          <li class="timeline-row">
+            <span class="timeline-year">1931</span>
+            <div class="timeline-text">
+              <h4>Основание компании</h4>
+              <p>Фердинанд Порше открывает конструкторское бюро в Штутгарте.</p>
+            </div>
+          </li>
+          <li class="timeline-row">
+            <span class="timeline-year">1948</span>
+            <div class="timeline-text">
+              <h4>Первый Porsche</h4>
+              <p>Появляется первый автомобиль с именем Porsche — спортивный родстер 356.</p>
+            </div>
+          </li>
+          <li class="timeline-row">
+            <span class="timeline-year">1963</span>
+            <div class="timeline-text">
+              <h4>Рождение 911</h4>
+              <p>На автосалоне во Франкфурте показывают модель, которая станет легендарным 911.</p>
+            </div>
+          </li>
+          <li class="timeline-row">
+            <span class="timeline-year">2019</span>
+            <div class="timeline-text">
+              <h4>Эпоха электромобилей</h4>
+              <p>Представлен Taycan — первый полностью электрический Porsche.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -139,6 +175,7 @@
         </div>
       </div>
 
+      <p class="models-status" id="models-status" role="status">Загрузка…</p>
       <div class="models-grid" id="models-grid"></div>
       <p class="no-results" id="no-results">Ничего не найдено. Измените запрос или выберите другую категорию.</p>
     </div>
@@ -172,11 +209,31 @@
     </div>
   </section>
 
+  <section class="section fade-up" id="section-design">
+    <div class="container">
+      <div class="design-grid">
+        <div class="design-content">
+          <span class="section-subtitle">Дизайн</span>
+          <h2 class="section-title">Форма, которую узнают сразу</h2>
+          <p>С любого ракурса — классическая атлетичная форма. Каждая деталь сочетает вневременной дизайн и современный стиль.</p>
+          <ul class="design-list">
+            <li><i class="fa-solid fa-check"></i> Узнаваемый силуэт с покатой крышей</li>
+            <li><i class="fa-solid fa-check"></i> Спортивный характер и широкая задняя часть</li>
+            <li><i class="fa-solid fa-check"></i> Продуманная аэродинамика и активное антикрыло</li>
+          </ul>
+        </div>
+        <div class="design-image">
+          <img src="images/design-911-turbo-s.jpg" alt="Porsche 911 Turbo S, вид сбоку" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="lightbox" id="lightbox">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">
       <i class="fa-solid fa-xmark"></i>
     </button>
-    <img class="lightbox-img" id="lightbox-img" src="" alt="Просмотр изображения">
+    <img class="lightbox-img" id="lightbox-img" src="images/interior-1.jpg" alt="Просмотр изображения">
   </div>
 
   <section class="section bg-dark-card fade-up" id="section-contact">
@@ -189,7 +246,7 @@
       <div class="contact-wrapper">
         <div class="contact-form-container">
           <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-success" id="form-success" role="status"></div>
+            <div class="form-message" id="form-message" role="status"></div>
 
             <div class="form-group">
               <label for="name">Ваше имя</label>
@@ -214,7 +271,7 @@
               <label for="message">Сообщение или пожелания</label>
               <textarea id="message" name="message" rows="4" placeholder="Укажите удобное время для визита..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+            <button type="submit" class="btn btn-primary btn-block" id="form-submit">Отправить заявку</button>
           </form>
         </div>
 
@@ -225,25 +282,28 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <a href="#home" class="brand-logo footer-logo">PORSCHE</a>
-          <p class="footer-text">Официальный информационный сервис и виртуальный автосалон Porsche.</p>
+          <p class="footer-text">Учебный проект: каталог моделей Porsche и запись на тест-драйв.</p>
         </div>
         <div class="footer-col">
-          <h4>Навигация</h4>
+          <h3>Навигация</h3>
           <ul class="footer-links">
             <li><a href="#home">Главная</a></li>
             <li><a href="#section-about">О нас</a></li>
             <li><a href="#section-models">Модельный ряд</a></li>
             <li><a href="#section-comfort">Интерьер</a></li>
+            <li><a href="#section-design">Дизайн</a></li>
             <li><a href="#section-contact">Контакты</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Контакты</h4>
+          <h3>Контакты</h3>
           <ul class="footer-links">
             <li><i class="fa-solid fa-envelope footer-icon"></i> info@porsche-center.kz</li>
             <li><i class="fa-solid fa-phone footer-icon"></i> +7 (707) 772-72-18</li>
@@ -251,7 +311,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Мы в соцсетях</h4>
+          <h3>Мы в соцсетях</h3>
           <div class="social-links">
             <a href="https://www.facebook.com/porsche" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="https://www.instagram.com/porsche" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -262,7 +322,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Porsche. Все права защищены.</p>
+        <p>&copy; 2026 Учебный проект CSS 2001. Porsche — товарный знак Porsche AG.</p>
       </div>
     </div>
   </footer>

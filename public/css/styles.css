@@ -40,7 +40,7 @@ h1, h2, h3, h4, h5, h6, .brand-logo {
   letter-spacing: 1px;
 }
 
-/* Scrollbar Styling */
+/* Полоса прокрутки */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -261,7 +261,7 @@ h1, h2, h3, h4, h5, h6, .brand-logo {
   transform: translateY(-2px);
 }
 
-/* Slider Arrows & Dots */
+/* Стрелки и точки слайдера */
 .slider-arrow {
   position: absolute;
   top: 50%;
@@ -372,7 +372,7 @@ h1, h2, h3, h4, h5, h6, .brand-logo {
   transform: scale(1.03);
 }
 
-/* Плавное затемнение низа фото в блоке «Философия совершенства» */
+/* Затемнение низа фото */
 .about-image::after {
   content: "";
   position: absolute;
@@ -402,7 +402,7 @@ body.light .about-image::after {
   );
 }
 
-.about-content h3 {
+.about-title {
   font-size: 2rem;
   margin-bottom: 20px;
   color: var(--text-strong);
@@ -423,7 +423,9 @@ body.light .about-image::after {
   padding-top: 30px;
 }
 
-.stat-item h4 {
+.stat-value {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.8rem;
   color: var(--porsche-red);
   font-weight: 800;
@@ -595,7 +597,7 @@ body.light .about-image::after {
   transform: scale(1);
 }
 
-/* Lightbox Modal */
+/* Окно просмотра фото */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -704,7 +706,7 @@ body.light .about-image::after {
   margin-bottom: 40px;
 }
 
-.footer-col h4 {
+.footer-col h3 {
   color: var(--text-strong);
   font-size: 1rem;
   margin-bottom: 20px;
@@ -759,7 +761,7 @@ body.light .about-image::after {
   border-top: 1px solid var(--tint);
 }
 
-/* Scroll Animations classes */
+/* Появление при прокрутке */
 .fade-up {
   opacity: 0;
   transform: translateY(40px);
@@ -771,7 +773,7 @@ body.light .about-image::after {
   transform: translateY(0);
 }
 
-/* Notification Toast */
+/* Уведомление */
 .toast {
   position: fixed;
   bottom: 30px;
@@ -795,7 +797,7 @@ body.light .about-image::after {
   opacity: 1;
 }
 
-/* Responsive Media Queries */
+/* Адаптив */
 @media (max-width: 992px) {
   .about-grid, .contact-wrapper {
     grid-template-columns: 1fr;
@@ -835,7 +837,7 @@ body.light .about-image::after {
   }
 }
 
-/* ---------- Light theme (R2) ---------- */
+/* Светлая тема */
 body.light {
   --bg-primary: #f3f4f7;
   --bg-secondary: #ffffff;
@@ -866,7 +868,7 @@ body.light .nav-links {
   box-shadow: -10px 0 30px var(--shadow);
 }
 
-/* Text on top of photos stays white in both themes */
+/* Текст на фото белый в обеих темах */
 .slide-content,
 .slide-title,
 .slide-subtitle {
@@ -877,12 +879,12 @@ body.light .model-card:hover {
   box-shadow: 0 20px 40px rgba(213, 0, 28, 0.12);
 }
 
-/* ---------- Hero backgrounds (moved out of HTML) ---------- */
+/* Фоны слайдов */
 .slide-1 { background-image: url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1920&q=80'); }
 .slide-2 { background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80'); }
 .slide-3 { background-image: url('../images/hero-taycan-turbo-s.jpg'), url('https://images.unsplash.com/photo-1611821064430-0d410849a6c0?auto=format&fit=crop&w=1920&q=80'); }
 
-/* ---------- Header actions ---------- */
+/* Кнопки в шапке */
 .header-actions {
   position: relative;
   z-index: 2;
@@ -919,7 +921,7 @@ body.light .model-card:hover {
   color: var(--porsche-red);
 }
 
-/* ---------- Models toolbar (R3) ---------- */
+/* Поиск и фильтр моделей */
 .models-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1014,7 +1016,7 @@ body.light .model-card:hover {
 }
 
 .model-img-wrapper.no-image::after {
-  content: "\f3ed";
+  content: "\f1b9"; /* значок машины */
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
   font-size: 3rem;
@@ -1033,7 +1035,7 @@ body.light .model-card:hover {
   display: none;
 }
 
-/* ---------- Form messages (R4) ---------- */
+/* Сообщения формы */
 .field-error {
   display: block;
   min-height: 0;
@@ -1050,32 +1052,43 @@ body.light .field-error {
   border-color: #ff4d62;
 }
 
-.form-success {
+.form-message {
   display: none;
   margin-bottom: 20px;
   padding: 14px 16px;
   border-radius: 6px;
-  border: 1px solid #2e9d5b;
-  background: rgba(46, 157, 91, 0.12);
   color: var(--text-strong);
 }
 
-.form-success.show {
+.form-message.success {
   display: block;
+  border: 1px solid #2e9d5b;
+  background: rgba(46, 157, 91, 0.12);
+}
+
+.form-message.error {
+  display: block;
+  border: 1px solid #ff4d62;
+  background: rgba(255, 77, 98, 0.12);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .btn-block {
   width: 100%;
 }
 
-/* ---------- Lightbox close as a button ---------- */
+/* Кнопка закрытия фото */
 .lightbox-close {
   background: none;
   border: none;
   line-height: 1;
 }
 
-/* ---------- Accessibility ---------- */
+/* Фокус и уменьшенная анимация */
 :focus-visible {
   outline: 2px solid var(--porsche-red);
   outline-offset: 2px;
@@ -1118,7 +1131,7 @@ body.light .field-error {
   }
 }
 
-/* ---------- Footer details ---------- */
+/* Подвал */
 .footer-logo {
   margin-bottom: 20px;
 }
@@ -1133,10 +1146,10 @@ body.light .field-error {
   margin-right: 8px;
 }
 
-/* ---------- Адаптив: планшет и телефон ---------- */
+/* Адаптив: планшет и телефон */
 .section-title,
 .slide-title,
-.about-content h3,
+.about-title,
 .model-name {
   overflow-wrap: break-word;
 }
@@ -1188,7 +1201,7 @@ body.light .field-error {
     padding-top: 70px;
   }
 
-  /* Стрелки уходят вниз, чтобы не перекрывать заголовок */
+  /* Стрелки внизу, чтобы не закрывать заголовок */
   .slider-arrow {
     top: auto;
     bottom: 24px;
@@ -1204,7 +1217,7 @@ body.light .field-error {
     bottom: 26px;
   }
 
-  /* Точки остаются тонкими, но их легко нажать пальцем */
+  /* Большая область нажатия у точек */
   .dot,
   .dot.active {
     height: 32px;
@@ -1259,7 +1272,7 @@ body.light .field-error {
     aspect-ratio: 1 / 1;
   }
 
-  .about-content h3 {
+  .about-title {
     font-size: 1.5rem;
   }
 
@@ -1268,7 +1281,7 @@ body.light .field-error {
     gap: 10px;
   }
 
-  .stat-item h4 {
+  .stat-value {
     font-size: 1.05rem;
     white-space: nowrap;
   }
@@ -1315,5 +1328,155 @@ body.light .field-error {
   .brand-logo {
     font-size: 1.15rem;
     letter-spacing: 2px;
+  }
+}
+
+/* Точки слайдера */
+.dot {
+  border: none;
+  padding: 0;
+}
+
+/* История марки */
+.history {
+  margin-top: 70px;
+}
+
+.history-title {
+  font-size: 1.5rem;
+  color: var(--text-strong);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.timeline {
+  list-style: none;
+  max-width: 820px;
+  margin: 0 auto;
+  border-left: 2px solid var(--porsche-red);
+}
+
+.timeline-row {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  padding: 0 0 28px 24px;
+  position: relative;
+}
+
+.timeline-row::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--porsche-red);
+}
+
+.timeline-year {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--porsche-red);
+  min-width: 80px;
+}
+
+.timeline-text h4 {
+  font-size: 1.05rem;
+  color: var(--text-strong);
+  margin-bottom: 4px;
+}
+
+.timeline-text p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Раздел «Дизайн» */
+.design-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.design-content .section-title {
+  margin-bottom: 20px;
+}
+
+.design-content p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.design-list {
+  list-style: none;
+}
+
+.design-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--tint);
+  color: var(--text-main);
+}
+
+.design-list i {
+  color: var(--porsche-red);
+  margin-right: 10px;
+}
+
+.design-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Загрузка карточек */
+.models-status {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.models-status.show {
+  display: block;
+}
+
+.models-status.error {
+  color: #ff4d62;
+}
+
+body.light .models-status.error {
+  color: #c4001a;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 992px) {
+  .design-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .history {
+    margin-top: 48px;
+  }
+
+  .timeline-row {
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+  }
+
+  .timeline-year {
+    font-size: 1.3rem;
   }
 }
