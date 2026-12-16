@@ -1,0 +1,16 @@
+{
+  "name": "porsche-site",
+  "version": "1.0.0",
+  "description": "Porsche — сайт-витрина с сервером Node.js + Express и базой PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:setup": "node database/setup.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
