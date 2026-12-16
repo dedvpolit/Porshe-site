@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Porsche — Панель администратора</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-shield-halved"></i> PORSCHE
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline admin-back">На сайт</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <h1 class="admin-title">Панель администратора</h1>
+
+      <!-- Заявки -->
+      <section class="admin-block" aria-labelledby="requests-title">
+        <div class="admin-block-head">
+          <h2 id="requests-title">Заявки на тест-драйв</h2>
+          <button type="button" class="btn btn-outline admin-small-btn" id="reload-requests">
+            <i class="fa-solid fa-rotate"></i> Обновить
+          </button>
+        </div>
+        <p class="admin-status" id="requests-status" role="status">Загрузка…</p>
+        <div class="table-wrap">
+          <table class="admin-table" id="requests-table">
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col">Имя</th>
+                <th scope="col">Email</th>
+                <th scope="col">Модель</th>
+                <th scope="col">Дата визита</th>
+                <th scope="col">Сообщение</th>
+                <th scope="col">Отправлено</th>
+              </tr>
+            </thead>
+            <tbody id="requests-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Добавить модель -->
+      <section class="admin-block" aria-labelledby="add-title">
+        <h2 id="add-title">Добавить модель</h2>
+        <form class="contact-form admin-form" id="add-model-form" novalidate>
+          <div class="form-message" id="add-message" role="status"></div>
+
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="m-name">Название</label>
+              <input type="text" id="m-name" name="name" placeholder="Porsche 911 Carrera GTS" maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="m-category">Категория</label>
+              <select id="m-category" name="category">
+                <option value="911">911</option>
+                <option value="GT">GT</option>
+                <option value="electric">Электро</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="m-badge">Метка на карточке</label>
+              <input type="text" id="m-badge" name="badge" placeholder="Новинка" maxlength="30">
+            </div>
+            <div class="form-group">
+              <label for="m-power">Мощность, л.с.</label>
+              <input type="number" id="m-power" name="power" min="1" step="1" placeholder="541">
+            </div>
+            <div class="form-group">
+              <label for="m-acceleration">Разгон 0-100, сек</label>
+              <input type="number" id="m-acceleration" name="acceleration" min="0.1" step="0.1" placeholder="3.0">
+            </div>
+            <div class="form-group">
+              <label for="m-speed">Макс. скорость, км/ч</label>
+              <input type="number" id="m-speed" name="top_speed" min="1" step="1" placeholder="312">
+            </div>
+            <div class="form-group">
+              <label for="m-engine">Двигатель</label>
+              <input type="text" id="m-engine" name="engine" placeholder="3.6L T-Hybrid Flat-6" maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="m-price">Цена, €</label>
+              <input type="number" id="m-price" name="price" min="1" step="1" placeholder="175000">
+            </div>
+            <div class="form-group admin-form-wide">
+              <label for="m-image">Фото (путь или ссылка, необязательно)</label>
+              <input type="text" id="m-image" name="image" placeholder="images/911-carrera-s.jpg" maxlength="500">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="add-submit">Добавить модель</button>
+        </form>
+      </section>
+
+      <!-- Модели -->
+      <section class="admin-block" aria-labelledby="models-title">
+        <div class="admin-block-head">
+          <h2 id="models-title">Модели на сайте</h2>
+        </div>
+        <p class="admin-status" id="models-admin-status" role="status">Загрузка…</p>
+        <ul class="admin-models" id="admin-models"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message"></span>
+  </div>
+
+</body>
+</html>

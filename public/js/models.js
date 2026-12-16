@@ -1,16 +1,17 @@
-// models.js — R3: карточки моделей создаются из массива models (data.js),
-// с поиском по названию, фильтром по категориям и сообщением «ничего не найдено».
+// Карточки моделей: загрузка с сервера, поиск и фильтр.
 
 const modelsGrid = document.getElementById("models-grid");
 const noResults = document.getElementById("no-results");
 const searchInput = document.getElementById("model-search");
 const filterButtons = document.getElementById("filter-buttons");
 const modelSelect = document.getElementById("modelSelect");
+const modelsStatus = document.getElementById("models-status");
 
+let models = []; // модели с сервера
 let activeCategory = "all";
 let searchQuery = "";
 
-// Создаёт элемент с классом и текстом (текст — только через textContent).
+// Создаёт элемент с классом и текстом.
 function createElementWithText(tag, className, text) {
   const element = document.createElement(tag);
   element.className = className;
@@ -35,29 +36,25 @@ function createModelCard(model) {
   const badge = createElementWithText("span", "model-badge", model.badge);
 
   const imageWrapper = createElementWithText("div", "model-img-wrapper");
-  if (model.photo) {
-    imageWrapper.classList.add("photo");
-  }
+  imageWrapper.classList.add("photo");
   const image = document.createElement("img");
-  image.src = model.image;
   image.alt = model.name;
   image.loading = "lazy";
-  // Если локальное фото не найдено — пробуем запасную ссылку, затем показываем значок.
-  image.addEventListener("error", () => {
-    if (model.fallback && image.getAttribute("src") !== model.fallback) {
-      image.src = model.fallback;
-    } else {
-      imageWrapper.classList.add("no-image");
-    }
-  });
+  // Нет фото или оно не загрузилось: показываем значок.
+  image.addEventListener("error", () => imageWrapper.classList.add("no-image"));
+  if (model.image) {
+    image.src = model.image;
+  } else {
+    imageWrapper.classList.add("no-image");
+  }
   imageWrapper.append(image);
 
   const info = createElementWithText("div", "model-info");
   const specs = createElementWithText("ul", "specs-list");
   specs.append(
     createSpecItem("Мощность", `${model.power} л.с.`),
-    createSpecItem("Разгон 0-100 км/ч", `${model.accel} сек`),
-    createSpecItem("Макс. скорость", `${model.speed} км/ч`),
+    createSpecItem("Разгон 0-100 км/ч", `${model.acceleration} сек`),
+    createSpecItem("Макс. скорость", `${model.top_speed} км/ч`),
     createSpecItem("Двигатель", model.engine)
   );
 
@@ -76,13 +73,13 @@ function createModelCard(model) {
   return card;
 }
 
-// Перерисовывает сетку карточек для переданного списка.
+// Рисует карточки из списка.
 function renderCards(list) {
   modelsGrid.replaceChildren(...list.map(createModelCard));
   noResults.classList.toggle("show", list.length === 0);
 }
 
-// Выбирает модели по активной категории и тексту поиска.
+// Модели с учётом категории и поиска.
 function getFilteredModels() {
   const query = searchQuery.trim().toLowerCase();
 
@@ -97,7 +94,7 @@ function updateCards() {
   renderCards(getFilteredModels());
 }
 
-// Список моделей в форме заявки берётся из того же массива.
+// Список моделей в форме заявки.
 function fillModelSelect() {
   const options = models.map((model) => {
     const option = document.createElement("option");
@@ -126,7 +123,35 @@ filterButtons.addEventListener("click", (event) => {
   updateCards();
 });
 
-// Кнопка «Заказать» подставляет модель в форму и прокручивает страницу к ней.
+// Сообщение над карточками: «Загрузка…» или ошибка.
+function showModelsStatus(message, isError) {
+  modelsStatus.textContent = message;
+  modelsStatus.classList.toggle("show", message !== "");
+  modelsStatus.classList.toggle("error", isError === true);
+}
+
+// Загрузка моделей с сервера.
+async function loadModels() {
+  showModelsStatus("Загрузка…", false);
+  noResults.classList.remove("show");
+
+  try {
+    const response = await fetch("/api/models");
+    if (!response.ok) {
+      throw new Error(`Сервер ответил кодом ${response.status}`);
+    }
+    models = await response.json();
+    showModelsStatus("", false);
+    fillModelSelect();
+    updateCards();
+  } catch (error) {
+    console.error("Не удалось загрузить модели:", error);
+    modelsGrid.replaceChildren();
+    showModelsStatus("Не удалось загрузить модели. Сервер не отвечает — попробуйте обновить страницу позже.", true);
+  }
+}
+
+// «Заказать»: выбирает модель в форме и прокручивает к ней.
 modelsGrid.addEventListener("click", (event) => {
   const button = event.target.closest(".btn-book");
   if (!button) {
@@ -138,5 +163,4 @@ modelsGrid.addEventListener("click", (event) => {
   showToast(`Выбрана модель: ${button.dataset.model}`);
 });
 
-fillModelSelect();
-updateCards();
+loadModels();

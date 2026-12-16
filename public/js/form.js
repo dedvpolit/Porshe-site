@@ -1,16 +1,17 @@
-// form.js — R4: проверка формы заявки при отправке.
-// Страница не перезагружается, ошибки показываются рядом с полями,
-// при успехе появляется сообщение и форма очищается.
+// Форма записи на тест-драйв: проверка полей и отправка на /api/test-drives.
 
 const contactForm = document.getElementById("contactForm");
-const formSuccess = document.getElementById("form-success");
+const formMessage = document.getElementById("form-message");
+const submitButton = document.getElementById("form-submit");
 const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const dateInput = document.getElementById("visitDate");
+const messageInput = document.getElementById("message");
+const modelInput = document.getElementById("modelSelect");
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Сегодняшняя дата в формате ГГГГ-ММ-ДД (по местному времени).
+// Сегодняшняя дата в виде ГГГГ-ММ-ДД.
 function getTodayString() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -18,7 +19,7 @@ function getTodayString() {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-// Каждая функция возвращает текст ошибки или пустую строку, если всё верно.
+// Каждая проверка возвращает текст ошибки или "".
 function validateName() {
   const value = nameInput.value.trim();
   if (value === "") {
@@ -57,7 +58,7 @@ const fieldChecks = [
   { input: dateInput, validate: validateDate }
 ];
 
-// Показывает или убирает сообщение об ошибке рядом с полем.
+// Ошибка под полем.
 function showFieldError(input, message) {
   const errorBox = document.getElementById(`${input.id}-error`);
   errorBox.textContent = message;
@@ -87,28 +88,76 @@ function clearErrors() {
   fieldChecks.forEach(({ input }) => showFieldError(input, ""));
 }
 
+// Сообщение над формой. type: "success", "error" или "" (скрыть).
+function showFormMessage(text, type) {
+  formMessage.textContent = text;
+  formMessage.classList.toggle("success", type === "success");
+  formMessage.classList.toggle("error", type === "error");
+}
+
 dateInput.min = getTodayString();
 
-// Пока человек исправляет поле, ошибка обновляется сразу.
+// Пока пользователь исправляет поле, ошибка обновляется.
 fieldChecks.forEach(({ input, validate }) => {
   input.addEventListener("input", () => {
     if (input.classList.contains("invalid")) {
       showFieldError(input, validate());
     }
-    formSuccess.classList.remove("show");
+    showFormMessage("", "");
   });
 });
 
-contactForm.addEventListener("submit", (event) => {
+// Отправка заявки. Возвращает текст ошибки или "", если всё сохранилось.
+async function sendTestDrive(data) {
+  try {
+    const response = await fetch("/api/test-drives", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      const answer = await response.json().catch(() => ({}));
+      return answer.error || `Ошибка сервера (код ${response.status}).`;
+    }
+    return "";
+  } catch (error) {
+    console.error("Сервер недоступен:", error);
+    return "Сервер не отвечает. Проверьте подключение и попробуйте позже.";
+  }
+}
+
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  formSuccess.classList.remove("show");
+  showFormMessage("", "");
 
   if (!validateForm()) {
     return;
   }
 
+  const data = {
+    name: nameInput.value.trim(),
+    email: emailInput.value.trim(),
+    model: modelInput.value,
+    visit_date: dateInput.value,
+    message: messageInput.value.trim()
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Отправка…";
+
+  const errorMessage = await sendTestDrive(data);
+
+  submitButton.disabled = false;
+  submitButton.textContent = "Отправить заявку";
+
+  if (errorMessage !== "") {
+    showFormMessage(errorMessage, "error");
+    return;
+  }
+
   contactForm.reset();
+  modelInput.selectedIndex = 0;
   clearErrors();
-  formSuccess.textContent = "Спасибо! Заявка отправлена. Менеджер свяжется с вами.";
-  formSuccess.classList.add("show");
+  showFormMessage("Спасибо! Заявка сохранена. Менеджер свяжется с вами.", "success");
 });
